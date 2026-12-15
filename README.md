@@ -8,54 +8,61 @@ Now also available at [Itch.io](skulldozeeer.itch.io/notasnake)
 Game by Danil Panchuk, Russia
 
 How to NotASnake - Source code thing
-This is a quickie on how to compile the game in any versions having a source file.
 
-Basic requirements:
- - A Windows 11/10 PC. Linux works fine if you `venv` your way on it.
- - Have Python 3.12 or 3.11 installed. With it, install pygame-ce and cx_Freeze (optional for compiling.)
-(P.S. - this way you can play PhysicalV1, the broken one, by launching the sources inside. you're very welcome)
+Requirements: Python 3.12 (or 3.11), `pygame-ce`, and `cx_Freeze` for compiling.
 
-All of that alone should allow you to play the video game only using source code, which you can download above. If you want to compile it though...
-1. Make a setup.py for the source file. self-explanatory. I use cx_Freeze, but anything works, really. don't trust the setup.py in Code, I'm not sure how up-to-date it is.
-2. `python setup.py build`. Yup. have a /build folder with the game!
-fin.
+Play from source
+```text
+python -m pip install pygame-ce
+python NotASnake.v3.6.py
+```
+On Linux, use a venv and add `NAS_WINDOWED=1` if you do not want the
+fullscreen-by-default behaviour.
+Compile with cx_Freeze
+```text
+python -m pip install pygame-ce cx_Freeze
+python setup.py build
+```
+
 # Privacy & No-Tracking
-
 
 **NotASnake does not use telemetry, analytics, advertising, or remote tracking.**
 
-The game does **not** send gameplay data, statistics, achievements, crash reports, or system information to the developer or to any third-party service.
+There is no NotASnake server. The game does **not** send gameplay data, statistics, achievements, crash reports, or system information to the developer or to any third-party service, and it does not phone home.
 
-NotASnake does not collect or transmit:
+Single-player and Classic Local Multiplayer do not use the network at all.
 
-- IP addresses
-- Windows versions or build numbers
-- CPU, GPU, RAM, or other hardware information
-- device or machine identifiers
-- usernames or account identifiers
-- gameplay telemetry
-- achievement telemetry
-- usage statistics
-- advertising identifiers
-- crash reports
+## LocaLAN multiplayer (3.6)
+
+LocaLAN is the one exception to "no network traffic", and it only runs when you deliberately host or join a LocaLAN game. It connects two copies of the game directly to each other on the same local network. Nothing is sent to the developer, and no Internet connection or port forwarding is required.
+
+### What is shared, and with whom
+
+While hosting or joining, the other player's computer — and, technically, other devices able to observe traffic on the same local network — can see:
+
+- Your **local IP address** (the address your router gave your computer, e.g. `192.168.x.x`). This is how the two games find each other.
+- The **6-digit room code**. When joining by code, your computer broadcasts the code to the whole local network to find the host, and the host replies to confirm the match. The code is also sent again when the direct connection is made.
+- **Gameplay data only**: snake positions and directions, food and leftover positions, scores, the game phase/countdown/winner, and a fewhost settings that affect the match (difficulty, double food, hardcore, wrap-around). The joining player sends only their direction inputs.
+
+LocaLAN does **not** send your save file, high scores, statistics,achievements, settings beyond the match settings above, username, computer name, hardware information, or any files.
+
+
 
 ### What NotASnake stores locally
 
-NotASnake does keep some information **on your own computer** so that its features work. This includes gameplay statistics, high scores, achievements, selected settings, tutorial status, and other game progress.
+NotASnake keeps some information **on your own computer** so that its features work. This includes gameplay statistics, high scores, achievements, selected settings, tutorial status, and other game progress.
 
-These files are stored locally in the game's `nasassets` directory. They are never automatically uploaded anywhere by NotASnake.
+These files are stored locally in the game's `nasassets` directory.
+They are never automatically uploaded anywhere by NotASnake.
 
-NotASnake also creates local debug logs for troubleshooting. These can contain timestamps, game/debug events, crash information, file paths - which may include your Windows username - again, only to be found if debug log itself is shared, and Python tracebacks. These logs remain on your computer and are not automatically sent to anyone.
+NotASnake also creates local debug logs for troubleshooting. These can contain timestamps, game/debug events, crash information, file paths — which may include your Windows username — and Python tracebacks. These logs remain on your computer and are not automatically sent to anyone, so only share a debug log if you are comfortable with what is in it.
 
-### No "phone home"
+### External links
 
-There is no hidden telemetry endpoint, analytics service, or background reporting system in NotASnake.
+A few menu items can open your default web browser to an external page, after asking you first. Once your browser opens a website, that website's own privacy policy applies, just like any other browsing. NotASnake itself sends the website nothing.
 
-There is no equivalent of secretly sending the developer your OS build number, hardware configuration, or gameplay statistics.
-
-If NotASnake ever gains an online feature that requires collecting data, that feature will be explicitly documented rather than silently added.
-
-**Your save file is yours. Your statistics are yours. NotASnake does not phone home.**
+**Your save file is yours. Your statistics are yours. NotASnake does
+not phone home.**
 
 Oh, and very important note! With Physical Edition v1 out... most of the game versions are broken! That is because I had no choice but to use my old laptop, having to re-import all python pips. And the setup.py I used for 90% of the versions i forgot to include 'import pygame'. oops! V2 will be out soon.
 
@@ -70,32 +77,6 @@ Versions 1.2.1 and under were only py files, loaded by having to launch them dir
 Important note: you should not unpack the .rar of the game in Program Files/Windows circa v3.0, due to NotASnake's .exe file trying to write debug logs to Windows-important directories, where it cannot write due to not having the right permissions. So the game shits itself and crashes. Desktop and any other directories should work absolutely ok.
 
 IF you compile an old version and make a pull request, please write me or something...
-
-## Screenshots - version 3.1
-### Overview of files
-<img width="676" height="282" alt="image" src="https://github.com/user-attachments/assets/2dc89ffa-4654-4826-82b5-c9303e5b7549" />
-
-
-### Main menu
-<img width="1364" height="796" alt="image" src="https://github.com/user-attachments/assets/21b189d3-d312-4779-b5cd-d13aa08a7d8a" />
-
-
-### Main menu - Light mode
-<img width="1363" height="796" alt="image" src="https://github.com/user-attachments/assets/44d0bbf7-9958-4cd2-92ce-7a66ea70e900" />
-
-
-### Main menu with settings open
-<img width="1363" height="793" alt="image" src="https://github.com/user-attachments/assets/7a881840-bbe7-4565-94eb-6f1b671d64d4" />
-
-
-### Gameplay - Hardcore mode, 50% Grid opacity
-<img width="1363" height="796" alt="image" src="https://github.com/user-attachments/assets/65ee5e5b-28d6-4a9d-9560-c5f539b8fcfc" />
-
-
-### Gameplay - Light mode
-<img width="1363" height="796" alt="image" src="https://github.com/user-attachments/assets/dc52b094-3d8d-41c4-87f9-861b7a98ab72" />
-
-
 
 ## License
 This project is licensed under the **GNU General Public License v3.0**.
